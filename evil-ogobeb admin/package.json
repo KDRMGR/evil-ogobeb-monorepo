@@ -1,0 +1,32 @@
+{
+  "name": "sabaliveadmin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:staging": "vite --mode staging",
+    "build:staging": "vite build --mode staging",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:site": "rm -rf dist-combined && npm run build:admin:zone && npm run build:landing:zone",
+    "build:admin:zone": "vite build --base /admin/ --outDir dist-combined/admin",
+    "build:landing:zone": "npm --prefix landing install && npm --prefix landing run build -- --outDir ../dist-combined --emptyOutDir false",
+    "test": "node --test src/lib/environments.test.js src/lib/pkStats.test.js src/lib/pkTheme.test.js src/lib/liveWarning.test.js src/lib/profileTags.test.js src/lib/vipProducts.test.js src/lib/csv.test.js src/lib/xlsx.test.js src/lib/salaryColumns.test.js src/lib/profileSearch.test.js src/lib/levelRules.test.js src/lib/banRules.test.js src/lib/dbErrors.test.js src/lib/sudGames.test.js src/lib/leaderGames.test.js src/lib/diamondResetRules.test.js src/lib/mediaTypes.test.js landing/src/lib/sudParams.test.js landing/src/lib/invite.test.js landing/src/lib/site.test.js src/lib/userLevels.test.js src/lib/panelRules.test.js src/lib/appPalette.test.js src/lib/leaderboardRules.test.js src/lib/staffScope.test.js src/lib/pullBackRules.test.js src/lib/avatarRules.test.js src/lib/allTransfersRules.test.js src/lib/liveWatchLivekit.test.js src/lib/transferPermission.test.js src/lib/livekitServer.test.js src/lib/streamTest/frameCode.test.js src/lib/streamTest/stats.test.js src/lib/streamTest/runner.test.js src/lib/agencyAdmins.test.js src/lib/luckyBoxMonth.test.js src/lib/staffLiveRules.test.js src/lib/passwordReset.test.js src/lib/effectPicture.test.js src/lib/officialRoomRules.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.115.0",
+    "agora-rtc-sdk-ng": "^4.24.8",
+    "apexcharts": "^4.3.0",
+    "livekit-client": "2.23.0",
+    "react": "^18.3.1",
+    "react-apexcharts": "^1.7.0",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "svgaplayerweb": "^2.3.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.1",
+    "vite": "^8.2.2"
+  }
+}
