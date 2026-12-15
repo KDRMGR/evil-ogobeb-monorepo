@@ -1,0 +1,143 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Android 13+ requires this to actually show FCM push notifications;
+         firebase_messaging's requestPermission() call (see
+         push_notifications_service.dart) prompts for it at runtime. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- No storage/media permissions: the profile picture is chosen through
+         image_picker, which opens the system Photo Picker and needs no
+         permission. Play's Photo and Video Permissions policy rejects
+         READ_MEDIA_IMAGES / READ_MEDIA_VIDEO when a system picker would do,
+         so they're also stripped in case a dependency merges them back in. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" tools:node="remove" />
+    <!-- We don't use the Advertising ID (no ads, no ad-attribution SDK). Explicitly
+         removed so a future transitive dependency (e.g. a Google Play services
+         library) can't silently merge it back in and contradict the "No" answer
+         on Play Console's Data safety / Advertising ID declaration. -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <!-- Agora's SDK bundles a screen-sharing module (io.agora.rtc:full-screen-sharing)
+         that unconditionally merges this permission in, even though we don't call
+         any screen-capture API — the app only broadcasts camera/mic. Removed so
+         Play Console's "Foreground service permissions" review doesn't need a
+         justification for a capability we don't use. Re-add (and implement an
+         actual typed foreground service) if a screen-share feature is built later. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" tools:node="remove" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <application
+        android:label="BEBOGO LIVE"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <!-- Catches the redirect back from Supabase after a social
+                 (Apple/Google/Facebook) sign-in completes in the browser. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.sabalive.in" />
+            </intent-filter>
+            <!-- Shared live links: https://bebogolive.com/live/<id> (since the BEBOGO LIVE
+                 rename, 2026-12-15). autoVerify makes Android open them straight in the
+                 app (no chooser) once https://bebogolive.com/.well-known/assetlinks.json
+                 lists this app's signing certificate (it does, served directly with no
+                 redirect, which verification needs). Anything else on the domain stays in
+                 the browser. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="bebogolive.com" />
+                <data android:pathPrefix="/live/" />
+            </intent-filter>
+            <!-- The same links as they were shared BEFORE the rename: https://sabalive.in/live/<id>
+                 (still in people's chats; the site keeps answering on that domain). Left exactly as
+                 it was, in its own filter, so the two hosts are verified separately. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="sabalive.in" />
+                <data android:pathPrefix="/live/" />
+            </intent-filter>
+            <!-- Content share links (e.g. sabalive://live/<id> from the Share
+                 sheet) — a separate scheme from the auth callback above so the
+                 two can never be confused with each other. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sabalive" />
+            </intent-filter>
+        </activity>
+        <!-- Impeller (Flutter's newer renderer) is OFF on Android (owner, 2026-11-16, gift crashes on cheap phones). Play Console's crash list is full of
+             crashes INSIDE the phone's graphics driver (libGLES_mali.so, libGLESv2_mtk.so, libIMGegl.so, libflutter.so impeller::Tex...): Impeller falls back to
+             OpenGL on those chips and that path is the fragile one. Without this line Flutter 3.41 turns Impeller on by itself. The older Skia renderer is what
+             these phones ran before. Test: test/video_effect_guard_test.dart ('Android renderer'). -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false" />
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- So url_launcher's canLaunchUrl/launchUrl can find WhatsApp/
+             Instagram on Android 11+, which restricts package visibility
+             by default. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="whatsapp"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="instagram"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+    </queries>
+</manifest>
