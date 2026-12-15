@@ -7,7 +7,7 @@ import Container from '../components/ui/Container.jsx'
 import Button from '../components/ui/Button.jsx'
 import NotFound from './NotFound.jsx'
 
-/* https://sabalive.in/live/<id> — the link shared from a live. Takes the visitor
+/* https://bebogolive.com/live/<id> (and https://sabalive.in/live/<id>, what was shared before the rename) — the link shared from a live. Takes the visitor
    into that live in the app, and offers the app to anyone who doesn't have it. */
 export default function Live() {
   const { id } = useParams()

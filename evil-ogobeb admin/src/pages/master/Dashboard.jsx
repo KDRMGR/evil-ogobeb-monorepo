@@ -70,7 +70,7 @@ export default function MasterDashboard() {
             </Card>
 
             <Card title="Live Overview" sub="Rooms started, last 30 days" action={<span className="tag">Live</span>}>
-              <AreaChart series={d.liveSeries} categories={d.days} color="#7c3aed" height={210} label="Live rooms" />
+              <AreaChart series={d.liveSeries} categories={d.days} color="#047857" height={210} label="Live rooms" />
             </Card>
 
             <Card title="Revenue (Gift Coins)" sub="Coins gifted, last 30 days" action={<span className="tag">Live</span>}>

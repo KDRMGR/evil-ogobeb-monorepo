@@ -11,7 +11,7 @@ export default function Hero() {
         <div className="flex flex-col items-start gap-6">
           <Pill tone="brand">Social live-streaming</Pill>
           <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[54px]">
-            Go live. Connect in real time. <span className="bg-brand-gradient bg-clip-text text-transparent">Get rewarded.</span>
+            Go live. Connect in real time. <span className="bg-logo-gradient bg-clip-text text-transparent">Get rewarded.</span>
           </h1>
           <p className="max-w-lg text-lg leading-relaxed text-ink-secondary">
             BEBOGO LIVE is where live streaming, voice &amp; video chat and virtual gifting come together — for

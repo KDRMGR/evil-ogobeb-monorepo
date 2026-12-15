@@ -161,9 +161,9 @@ export function SalaryReport({ agencyId: fixedAgency, onAssigned }) {
               <b style={{ fontSize: 13.5 }}>Hosts — {monthLabel(month)}</b>
               <div style={{ height: 8 }} />
               <StatGrid stats={[
-                { key: 'Hosts with earnings', value: num(rows.filter((r) => r.earned > 0).length), icon: 'users', tile: 'tile-purple' },
+                { key: 'Hosts with earnings', value: num(rows.filter((r) => r.earned > 0).length), icon: 'users', tile: 'tile-teal' },
                 { key: 'Diamonds from gifts', value: num(rows.reduce((t, r) => t + r.earned, 0)), icon: 'coins', tile: 'tile-blue' },
-                { key: 'Diamonds from rewards', value: num(rows.reduce((t, r) => t + r.rewards, 0)), icon: 'award', tile: 'tile-purple' },
+                { key: 'Diamonds from rewards', value: num(rows.reduce((t, r) => t + r.rewards, 0)), icon: 'award', tile: 'tile-teal' },
                 { key: 'Will get a payslip', value: num(eligible.length), icon: 'award', tile: 'tile-green' },
                 { key: 'Payment to assign', value: usd(eligibleTotal), icon: 'dollar', tile: 'tile-green' },
               ]} />

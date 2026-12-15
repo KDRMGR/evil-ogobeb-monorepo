@@ -1,4 +1,4 @@
-/* The invite link a person shares from the app: https://sabalive.in/invite/<code>.
+/* The invite link a person shares from the app: https://bebogolive.com/invite/<code> (links sent before the rename, on sabalive.in, reach the same page).
 
    One link for every friend it is sent to, so the page decides by the phone it is opened on:
      Android -> the app's Google Play page (the invite code rides along as the Play "referrer", which Play keeps with the install)

@@ -125,7 +125,7 @@ export async function fetchMasterDashboard() {
   return {
     stats: [
       // staff/panel accounts have a profiles row too but aren't app users — excluded here (all roles, not just the 3 the breakdown chart below buckets separately).
-      { key: 'Total Users', value: Math.max(0, totalUsers.total - allStaffCount).toLocaleString(), delta: totalUsers.delta, dir: totalUsers.dir, icon: 'users', tile: 'tile-purple' },
+      { key: 'Total Users', value: Math.max(0, totalUsers.total - allStaffCount).toLocaleString(), delta: totalUsers.delta, dir: totalUsers.dir, icon: 'users', tile: 'tile-teal' },
       { key: 'Total Hosts', value: totalHosts.total.toLocaleString(), delta: totalHosts.delta, dir: totalHosts.dir, icon: 'video', tile: 'tile-green' },
       { key: 'Total Agencies', value: totalAgencies.total.toLocaleString(), delta: totalAgencies.delta, dir: totalAgencies.dir, icon: 'building', tile: 'tile-orange' },
       { key: 'Coins Gifted (This Month)', value: giftsThisMonth.toLocaleString(), icon: 'gift', tile: 'tile-blue' },

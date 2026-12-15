@@ -148,7 +148,7 @@ function HostDetailBody({ data }) {
   return (
     <>
       <StatGrid stats={[
-        { key: 'Followers', value: Number(p.followers_count || 0).toLocaleString(), icon: 'users', tile: 'tile-purple' },
+        { key: 'Followers', value: Number(p.followers_count || 0).toLocaleString(), icon: 'users', tile: 'tile-teal' },
         { key: 'Coins', value: Number(w.coins || 0).toLocaleString(), icon: 'coins', tile: 'tile-orange' },
         { key: 'Diamonds', value: Number(w.diamonds || 0).toLocaleString(), icon: 'star', tile: 'tile-blue' },
         { key: 'Live hours', value: String(Math.round(Number(h.live_hours_total) || 0)), icon: 'radio', tile: 'tile-pink' },

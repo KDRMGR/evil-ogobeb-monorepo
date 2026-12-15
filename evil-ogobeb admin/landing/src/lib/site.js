@@ -3,14 +3,15 @@
 
 export const SITE = {
   name: 'BEBOGO LIVE',
-  domain: 'sabalive.in',
-  url: 'https://sabalive.in',
-  adminUrl: 'https://admin.sabalive.in',
+  domain: 'bebogolive.com',
+  url: 'https://bebogolive.com',
+  adminUrl: 'https://admin.bebogolive.com',
   tagline: 'Go live. Connect in real time. Get rewarded.',
   description:
     'BEBOGO LIVE is a social live-streaming platform for real-time voice & video chat, live rooms and virtual gifting.',
-  // Confirmed from the app's own settings screen (lib/features/profile/settings_screen.dart).
-  supportEmail: 'sabalive35@gmail.com',
+  // The one support address shown on every page (footer, Contact, FAQ, Privacy, Terms, Delete Account). Owner's decision 2026-12-15.
+  // The app's own settings screen (lib/features/profile/settings_screen.dart) has its own copy: change it there in an app release.
+  supportEmail: 'bebogolive@gmail.com',
 }
 
 // Who owns and who runs BEBOGO LIVE. Real names only: a value left null is simply not written

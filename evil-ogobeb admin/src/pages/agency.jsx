@@ -451,7 +451,7 @@ export function AgencyStats() {
           <div className="grid cols-2 mt-16">
             <Card title="Coins by top host">
               {d.topHosts.length
-                ? <BarChart series={d.topHosts.map((h) => Math.round(h.coins / 1000))} categories={d.topHosts.map((h) => h.name.split(' ')[0])} color="#7c3aed" height={240} label="Coins (K)" horizontal />
+                ? <BarChart series={d.topHosts.map((h) => Math.round(h.coins / 1000))} categories={d.topHosts.map((h) => h.name.split(' ')[0])} color="#047857" height={240} label="Coins (K)" horizontal />
                 : <EmptyState icon="chart" title="No host data yet" />}
             </Card>
             <Card title="Coins gifted trend" sub="Last 30 days">
@@ -546,7 +546,7 @@ export function AgencySalary() {
             </div>
             <SalaryUserNote filter={filter} />
             <StatGrid stats={[
-              { key: 'Payslips', value: String(shown.length), icon: 'users', tile: 'tile-purple' },
+              { key: 'Payslips', value: String(shown.length), icon: 'users', tile: 'tile-teal' },
               { key: 'Gross', value: usd(shown.reduce((s, r) => s + r.base + r.bonus, 0)), icon: 'dollar', tile: 'tile-green' },
               { key: 'Net payable', value: usd(shown.reduce((s, r) => s + r.net, 0)), icon: 'wallet', tile: 'tile-blue' },
               { key: 'On hold', value: String(shown.filter((r) => r.status === 'On Hold').length), icon: 'lock', tile: 'tile-red' },

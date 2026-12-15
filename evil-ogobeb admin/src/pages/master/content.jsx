@@ -110,9 +110,9 @@ export function Banners() {
                 <span className="hstack" style={{ gap: 10 }}>
                   {kind === 'video' ? <video src={r.imageUrl} autoPlay loop muted playsInline style={box} />
                     : kind === 'image' ? <img src={r.imageUrl} alt="" style={box} />
-                    : kind === 'svg' ? <SvgPreview url={r.imageUrl} style={box} fallback={<span style={{ ...box, display: 'block', background: 'linear-gradient(135deg,#7c3aed,#ec4899)' }} />} />
+                    : kind === 'svg' ? <SvgPreview url={r.imageUrl} style={box} fallback={<span style={{ ...box, display: 'block', background: 'linear-gradient(135deg,#047857,#e9087f)' }} />} />
                     : kind === 'svga' ? <SvgaPlayer url={r.imageUrl} size={44} style={{ borderRadius: 6, overflow: 'hidden' }} />
-                    : <span style={{ ...box, display: 'block', background: 'linear-gradient(135deg,#7c3aed,#ec4899)' }} />}
+                    : <span style={{ ...box, display: 'block', background: 'linear-gradient(135deg,#047857,#e9087f)' }} />}
                   <b>{r.title}</b>
                 </span>
               )

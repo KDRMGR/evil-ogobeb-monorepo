@@ -154,7 +154,7 @@ function AgencyDetailBody({ data, onOpenHost }) {
         { key: 'Hosts', value: String(data.hosts.length), icon: 'video', tile: 'tile-green' },
         { key: 'Coins (roster total)', value: totalCoins.toLocaleString(), icon: 'coins', tile: 'tile-orange' },
         { key: 'Commission', value: `${a.commission_percent}%`, icon: 'dollar', tile: 'tile-blue' },
-        { key: 'Status', value: cap(a.status), icon: 'building', tile: 'tile-purple' },
+        { key: 'Status', value: cap(a.status), icon: 'building', tile: 'tile-teal' },
       ]} />
 
       <Card title="Agency info" className="mt-16">

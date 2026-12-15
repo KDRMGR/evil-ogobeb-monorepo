@@ -12,7 +12,7 @@ const base = {
   legend: { show: false },
 }
 
-export function AreaChart({ series, categories, color = '#7c3aed', height = 260, label = 'Value' }) {
+export function AreaChart({ series, categories, color = '#047857', height = 260, label = 'Value' }) {
   return (
     <Chart
       type="area"
@@ -38,7 +38,7 @@ export function AreaChart({ series, categories, color = '#7c3aed', height = 260,
   )
 }
 
-export function BarChart({ series, categories, color = '#7c3aed', height = 260, label = 'Value', horizontal = false }) {
+export function BarChart({ series, categories, color = '#047857', height = 260, label = 'Value', horizontal = false }) {
   return (
     <Chart
       type="bar"
@@ -90,7 +90,7 @@ export function DonutChart({ data, height = 260, centerLabel = 'Total' }) {
   )
 }
 
-export function Sparkline({ series, color = '#7c3aed', height = 44 }) {
+export function Sparkline({ series, color = '#047857', height = 44 }) {
   return (
     <Chart
       type="area"

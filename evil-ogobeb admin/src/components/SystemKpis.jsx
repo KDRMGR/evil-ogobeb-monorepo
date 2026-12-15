@@ -167,7 +167,7 @@ export function AgoraCard({ agora }) {
         <StatGrid stats={[
           { key: 'This month (audio min)', value: fmtNum(agora.monthToDate?.audioMin), icon: 'radio', tile: 'tile-pink' },
           { key: 'This month (video min)', value: fmtNum(agora.monthToDate?.videoMin), icon: 'video', tile: 'tile-blue' },
-          { key: 'This month (total min)', value: fmtNum(agora.monthToDate?.totalMin), icon: 'activity', tile: 'tile-purple' },
+          { key: 'This month (total min)', value: fmtNum(agora.monthToDate?.totalMin), icon: 'activity', tile: 'tile-teal' },
           { key: 'Last 7 days (total min)', value: fmtNum(agora.last7?.totalMin), icon: 'clock', tile: 'tile-orange' },
         ]} />
         {days.length > 0 && (

@@ -3,7 +3,7 @@ import Icon from './Icon.jsx'
 import { initials } from '../data/util.js'
 
 /* -------------------------------------------------- Avatar / Person */
-const AV_COLORS = ['#7c3aed', '#3b82f6', '#22a06b', '#f59e0b', '#ec4899', '#ef4444', '#06b6d4', '#8b5cf6']
+const AV_COLORS = ['#047857', '#3b82f6', '#22a06b', '#f59e0b', '#ec4899', '#ef4444', '#06b6d4', '#0d9488']
 export function Avatar({ name = '?', src, size }) {
   const cls = size === 'sm' ? 'avatar avatar--sm' : size === 'lg' ? 'avatar avatar--lg' : size === 'xl' ? 'avatar avatar--xl' : 'avatar'
   let hash = 0

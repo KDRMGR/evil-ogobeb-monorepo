@@ -41,7 +41,7 @@ export async function superDashboard() {
     stats: [
       // staff/panel accounts have a profiles row too but aren't app users —
       // excluded here; they get their own "Staff Accounts" tile below.
-      { key: 'Total Users', value: Math.max(0, users - staff).toLocaleString(), icon: 'users', tile: 'tile-purple' },
+      { key: 'Total Users', value: Math.max(0, users - staff).toLocaleString(), icon: 'users', tile: 'tile-teal' },
       { key: 'Hosts', value: hosts.toLocaleString(), icon: 'video', tile: 'tile-green' },
       { key: 'Agencies', value: agencies.toLocaleString(), icon: 'building', tile: 'tile-orange' },
       { key: 'Staff Accounts', value: staff.toLocaleString(), icon: 'shield', tile: 'tile-blue' },
@@ -134,12 +134,12 @@ export async function systemPulse() {
   ])
   return {
     metrics: [
-      { key: 'New signups (24h)', value: signups24h, icon: 'userPlus', tile: 'tile-purple' },
+      { key: 'New signups (24h)', value: signups24h, icon: 'userPlus', tile: 'tile-teal' },
       { key: 'Streams started (24h)', value: streams24h, icon: 'radio', tile: 'tile-pink' },
       { key: 'Gifts sent (24h)', value: gifts24h, icon: 'gift', tile: 'tile-orange' },
       { key: 'Coin purchases (24h)', value: purchases24h, icon: 'coins', tile: 'tile-green' },
       { key: 'Live rooms now', value: liveNow, icon: 'video', tile: 'tile-blue' },
-      { key: 'Open host applications', value: openApplications, icon: 'userCheck', tile: 'tile-purple' },
+      { key: 'Open host applications', value: openApplications, icon: 'userCheck', tile: 'tile-teal' },
       { key: 'Withdrawals awaiting review', value: pendingWithdrawals, icon: 'wallet', tile: 'tile-red' },
     ],
   }

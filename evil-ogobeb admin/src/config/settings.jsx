@@ -8,17 +8,17 @@ import { createContext, useContext, useEffect, useState, useCallback } from 'rea
 export const DEFAULT_SETTINGS = {
   appName: 'BEBOGO LIVE',
   tagline: 'Admin Panel',
-  brandColor: '#7c3aed',
+  brandColor: '#047857',
   sidebarStyle: 'light', // 'light' | 'dark' — Super Admin forces dark regardless
   denseTables: false,
 }
 
 export const BRAND_PRESETS = [
+  { name: 'Logo emerald', value: '#047857' },
   { name: 'Violet', value: '#7c3aed' },
   { name: 'Indigo', value: '#4f46e5' },
   { name: 'Blue', value: '#2563eb' },
   { name: 'Cyan', value: '#0891b2' },
-  { name: 'Emerald', value: '#059669' },
   { name: 'Rose', value: '#e11d48' },
   { name: 'Orange', value: '#ea580c' },
   { name: 'Slate', value: '#475569' },
@@ -54,12 +54,13 @@ export function applyBrand(hex) {
   root.setProperty('--primary', hex)
   root.setProperty('--primary-hover', shade(hex, -0.15))
   root.setProperty('--primary-soft', shade(hex, 0.9))
-  root.setProperty('--violet-50', shade(hex, 0.92))
-  root.setProperty('--violet-100', shade(hex, 0.82))
-  root.setProperty('--violet-200', shade(hex, 0.7))
-  root.setProperty('--violet-400', shade(hex, 0.35))
-  root.setProperty('--violet-600', hex)
-  root.setProperty('--violet-700', shade(hex, -0.18))
+  root.setProperty('--brand-50', shade(hex, 0.92))
+  root.setProperty('--brand-100', shade(hex, 0.82))
+  root.setProperty('--brand-200', shade(hex, 0.7))
+  root.setProperty('--brand-400', shade(hex, 0.35))
+  root.setProperty('--brand-500', shade(hex, 0.12))
+  root.setProperty('--brand-600', hex)
+  root.setProperty('--brand-700', shade(hex, -0.18))
   root.setProperty('--primary-grad', `linear-gradient(135deg, ${shade(hex, 0.12)} 0%, ${hex} 100%)`)
 }
 

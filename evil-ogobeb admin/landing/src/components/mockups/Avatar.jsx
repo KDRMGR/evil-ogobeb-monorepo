@@ -1,9 +1,9 @@
 const GRADIENTS = [
-  'from-[#7C3AED] to-[#F5279B]',
-  'from-[#F5279B] to-[#FFA63C]',
-  'from-[#3AA0FF] to-[#7C3AED]',
+  'from-[#06B883] to-[#EB1B8C]',
+  'from-[#EB1B8C] to-[#FFA63C]',
+  'from-[#3AA0FF] to-[#06B883]',
   'from-[#32D583] to-[#3AA0FF]',
-  'from-[#FFC93C] to-[#F5279B]',
+  'from-[#F8BE30] to-[#EB1B8C]',
 ]
 
 export default function Avatar({ name = '?', size = 40, ring = false, index = 0 }) {

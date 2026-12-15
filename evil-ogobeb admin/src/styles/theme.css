@@ -2,19 +2,20 @@
    BEBOGO LIVE Admin — design tokens & base
    ============================================================ */
 :root {
-  /* brand */
-  --violet-50: #f5f3ff;
-  --violet-100: #ede9fe;
-  --violet-200: #ddd6fe;
-  --violet-400: #a78bfa;
-  --violet-500: #8b5cf6;
-  --violet-600: #7c3aed;
-  --violet-700: #6d28d9;
+  /* brand: the logo's emerald (same values applyBrand() in config/settings.jsx
+     computes from the default brand colour, so there is no flash on load) */
+  --brand-50: #ebf4f2;
+  --brand-100: #d2e7e1;
+  --brand-200: #b4d7cd;
+  --brand-400: #5ca792;
+  --brand-500: #22886b;
+  --brand-600: #047857;
+  --brand-700: #036247;
 
-  --primary: var(--violet-600);
-  --primary-hover: var(--violet-700);
-  --primary-soft: var(--violet-50);
-  --primary-grad: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  --primary: var(--brand-600);
+  --primary-hover: #03664a;
+  --primary-soft: #e6f2ee;
+  --primary-grad: linear-gradient(135deg, #22886b 0%, #047857 100%);
 
   /* surfaces */
   --bg: #f4f5f7;
@@ -41,7 +42,7 @@
   --info-bg: #e8f0fe;
 
   /* accent tiles */
-  --tile-purple: #7c3aed;
+  --tile-teal: #0d9488;
   --tile-green: #22a06b;
   --tile-orange: #f59e0b;
   --tile-blue: #3b82f6;
@@ -90,7 +91,7 @@ img { max-width: 100%; display: block; }
 ::-webkit-scrollbar-thumb { background: #d7dbe2; border-radius: 999px; border: 2px solid var(--bg); }
 ::-webkit-scrollbar-thumb:hover { background: #c3c8d1; }
 
-:focus-visible { outline: 2px solid var(--violet-400); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--brand-400); outline-offset: 2px; border-radius: 4px; }
 
 /* ---- generic helpers ---- */
 .muted { color: var(--text-muted); }

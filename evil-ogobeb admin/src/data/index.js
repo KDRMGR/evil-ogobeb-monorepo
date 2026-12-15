@@ -343,7 +343,7 @@ export const assignments = Array.from({ length: 24 }, (_, i) => {
 export const dashboard = {
   master: {
     stats: [
-      { key: 'Total Users', value: '12,542', delta: 12.5, dir: 'up', icon: 'users', tile: 'tile-purple' },
+      { key: 'Total Users', value: '12,542', delta: 12.5, dir: 'up', icon: 'users', tile: 'tile-teal' },
       { key: 'Total Hosts', value: '1,256', delta: 8.2, dir: 'up', icon: 'video', tile: 'tile-green' },
       { key: 'Total Agencies', value: '86', delta: 4.3, dir: 'up', icon: 'building', tile: 'tile-orange' },
       { key: 'Gifts (This Month)', value: '2,61,000', delta: 15.7, dir: 'up', icon: 'gift', tile: 'tile-blue' },
@@ -394,7 +394,7 @@ export const dashboard = {
   },
   super: {
     stats: [
-      { key: 'Admin Accounts', value: '12', delta: 0, dir: 'up', icon: 'shield', tile: 'tile-purple' },
+      { key: 'Admin Accounts', value: '12', delta: 0, dir: 'up', icon: 'shield', tile: 'tile-teal' },
       { key: 'System Uptime', value: '99.98%', delta: 0.1, dir: 'up', icon: 'activity', tile: 'tile-green' },
       { key: 'API Requests (24h)', value: '4.2M', delta: 11.3, dir: 'up', icon: 'server', tile: 'tile-blue' },
       { key: 'Open Incidents', value: '2', delta: 1, dir: 'down', icon: 'flag', tile: 'tile-red' },

@@ -43,7 +43,7 @@ function PanelLoginPage({ panelKey, quickLinks = [] }) {
     <div
       style={{
         minHeight: '100vh', display: 'grid', placeItems: 'center', padding: 24,
-        background: `radial-gradient(circle at 50% -10%, ${p.color}33 0%, transparent 60%), linear-gradient(160deg, #1a1030 0%, #0d0818 100%)`,
+        background: `radial-gradient(circle at 50% -10%, ${p.color}33 0%, transparent 60%), linear-gradient(160deg, #06130d 0%, #030806 100%)`,
       }}
     >
       <form

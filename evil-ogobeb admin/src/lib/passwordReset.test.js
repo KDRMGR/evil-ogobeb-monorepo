@@ -22,8 +22,8 @@ test('an email address is checked loosely and trimmed', () => {
 
 test('the emailed link opens the reset page on the host the person is using', () => {
   assert.equal(RESET_PATH, '/reset-password')
-  assert.equal(resetRedirect('https://admin.sabalive.in'), 'https://admin.sabalive.in/reset-password')
-  assert.equal(resetRedirect('https://admin.sabalive.in/'), 'https://admin.sabalive.in/reset-password')
+  assert.equal(resetRedirect('https://admin.bebogolive.com'), 'https://admin.bebogolive.com/reset-password')
+  assert.equal(resetRedirect('https://admin.bebogolive.com/'), 'https://admin.bebogolive.com/reset-password')
   assert.equal(resetRedirect('http://localhost:5173'), 'http://localhost:5173/reset-password')
 })
 

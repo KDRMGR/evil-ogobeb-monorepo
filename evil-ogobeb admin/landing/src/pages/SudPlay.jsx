@@ -55,7 +55,7 @@ export default function SudPlay() {
         <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', pointerEvents: 'none' }}>
           <div style={{ textAlign: 'center' }}>
             <div style={{ width: 160, height: 6, borderRadius: 3, background: 'rgba(255,255,255,.2)', overflow: 'hidden', margin: '0 auto' }}>
-              <div style={{ width: `${progress}%`, height: '100%', background: '#a78bfa', transition: 'width .2s' }} />
+              <div style={{ width: `${progress}%`, height: '100%', background: '#34E0B0', transition: 'width .2s' }} />
             </div>
             <p style={{ marginTop: 12, fontSize: 13, opacity: 0.8 }}>Loading the game…</p>
           </div>
@@ -65,7 +65,7 @@ export default function SudPlay() {
         <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center' }}>
           <div>
             <p style={{ fontSize: 15, lineHeight: 1.5, maxWidth: 320 }}>{error}</p>
-            <a href={EXIT_URL} style={{ display: 'inline-block', marginTop: 16, padding: '10px 22px', borderRadius: 999, background: '#7c3aed', color: '#fff', textDecoration: 'none', fontSize: 14 }}>Close</a>
+            <a href={EXIT_URL} style={{ display: 'inline-block', marginTop: 16, padding: '10px 22px', borderRadius: 999, background: '#047857', color: '#fff', textDecoration: 'none', fontSize: 14 }}>Close</a>
           </div>
         </div>
       )}

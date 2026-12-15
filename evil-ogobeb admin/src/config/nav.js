@@ -15,7 +15,7 @@ export const PANELS = {
   master: {
     // identity colour follows the live brand colour (see AppLayout); this is the fallback / login dot
     key: 'master', label: 'Master / Admin', short: 'Master', base: '/admin',
-    tagline: 'Application management', color: '#7c3aed', icon: 'shieldUser',
+    tagline: 'Application management', color: '#047857', icon: 'shieldUser',
     scope: 'Runs the app day to day — users, agencies, hosts, coins, content, app settings.',
   },
   'global-admin': {

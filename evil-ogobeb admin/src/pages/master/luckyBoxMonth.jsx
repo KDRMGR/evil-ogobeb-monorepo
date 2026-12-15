@@ -75,7 +75,7 @@ export default function LuckyBoxMonth({ reloadKey = 0, onChanged }) {
         <AsyncView loading={people.loading} error={people.error} reload={people.reload}>
           <StatGrid stats={[
             { key: 'People who won', value: num(totals.people), icon: 'users', tile: 'tile-blue' },
-            { key: 'Wins', value: num(totals.wins), icon: 'gift', tile: 'tile-purple' },
+            { key: 'Wins', value: num(totals.wins), icon: 'gift', tile: 'tile-teal' },
             { key: 'Diamonds won', value: num(totals.won), icon: 'star', tile: 'tile-green' },
             { key: 'Pulled back', value: num(totals.pulled), icon: 'refresh', tile: 'tile-orange' },
             { key: 'Net kept', value: num(totals.net), icon: 'check', tile: 'tile-green' },

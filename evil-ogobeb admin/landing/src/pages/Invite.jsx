@@ -5,7 +5,7 @@ import { cleanInviteCode, platformFor, inviteTarget } from '../lib/invite.js'
 import Container from '../components/ui/Container.jsx'
 import Button from '../components/ui/Button.jsx'
 
-/* https://sabalive.in/invite/<code> — the link a person shares from the app's Invite a Friend screen (and its QR code). Android phones go straight to Google Play, an iPhone
+/* https://bebogolive.com/invite/<code> (and https://sabalive.in/invite/<code>, shared before the rename) — the link a person shares from the app's Invite a Friend screen (and its QR code). Android phones go straight to Google Play, an iPhone
    is told the app is coming soon, a computer sees both. The code is shown (and can be copied) because the friend types it into the app after installing. */
 export default function Invite() {
   const params = useParams()

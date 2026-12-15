@@ -109,7 +109,7 @@ injected by the Edge runtime — no secrets to configure.
 ## Public site + Admin panel: one Vercel project
 
 `sabalive.in` (the public marketing site, in `landing/`) and
-`admin.sabalive.in` (this admin panel) are two independent frontends —
+`admin.bebogolive.com` (this admin panel; it was `admin.sabalive.in` until 2026-12-15) are two independent frontends —
 different `package.json`, different source, no shared components — but
 they deploy from **one repo and one Vercel project**, split by hostname.
 
@@ -127,18 +127,18 @@ they deploy from **one repo and one Vercel project**, split by hostname.
    ```
    dist-combined/
      index.html, assets/…            ← landing (served at sabalive.in)
-     admin/index.html, admin/assets/… ← this app (served at admin.sabalive.in)
+     admin/index.html, admin/assets/… ← this app (served at admin.bebogolive.com)
    ```
 
 **Domain routing** (`vercel.json`, `routes` with a `host` condition — the
 full/legacy config format, not the simplified `rewrites` field): a request
-to `admin.sabalive.in` for anything other than `/admin/*` itself is routed
+to `admin.bebogolive.com` for anything other than `/admin/*` itself is routed
 to `/admin/index.html` (or `/admin/robots.txt`); every other host falls
 through to `/index.html` (the landing page). This has to use `routes` +
 an explicit `{ "handle": "filesystem" }` marker, not the simpler
 `rewrites` array — Vercel's static layer resolves an exact path like `/`
 to its matching `index.html` *before* `rewrites` are even considered
-(confirmed by testing in production: `admin.sabalive.in/login` rewrote
+(confirmed by testing in production on the old host: `admin.sabalive.in/login` rewrote
 correctly, but `admin.sabalive.in/` — matching the physical landing
 `index.html` — did not, until the routing config was switched to `routes`
 with the host rule placed *before* `{ "handle": "filesystem" }`). The host
@@ -149,7 +149,7 @@ static files with no rewrite involved.
 **In the Vercel dashboard**: one project, pointed at this repo — already
 done (`sabaliveadmin` project has `sabalive.in`, `www.sabalive.in` and
 `admin.sabalive.in` attached, DNS fully on Vercel's nameservers, no
-registrar-side records needed). Build command and output directory are
+registrar-side records needed). **2026-12-15:** the panel host is now `admin.bebogolive.com`: attach it to the Vercel project and point its DNS at Vercel (the `host` rules in `vercel.json` match it AND the old `admin.sabalive.in`, which stays attached: both work). Build command and output directory are
 already set in `vercel.json` (`npm run build:site` → `dist-combined`).
 
 Local dev is unaffected either way — `npm run dev` here still serves just

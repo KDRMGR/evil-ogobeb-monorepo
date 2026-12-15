@@ -456,7 +456,7 @@ export function CoinTreasury() {
           <>
             <div className="grid cols-4">
               {[
-                { k: 'Treasury balance', v: t.balance, tile: 'tile-purple', icon: 'wallet' },
+                { k: 'Treasury balance', v: t.balance, tile: 'tile-teal', icon: 'wallet' },
                 { k: 'Minted (all time)', v: t.minted, tile: 'tile-blue', icon: 'plus' },
                 { k: 'Distributed', v: t.distributed, tile: 'tile-green', icon: 'arrowUpRight' },
                 { k: 'In circulation', v: t.circulation, tile: 'tile-orange', icon: 'coins' },
@@ -731,7 +731,7 @@ export function Infrastructure() {
         actions={<Button variant="primary" icon="plus" onClick={() => setAdding(true)}>Add Resource</Button>} />
       <div className="stat-grid" style={{ marginBottom: 16 }}>
         {[
-          ['Resources', infrastructure.length, 'server', 'tile-purple'],
+          ['Resources', infrastructure.length, 'server', 'tile-teal'],
           ['Renew < 30 days', infrastructure.filter((r) => r.status === 'Renew Soon').length, 'clock', 'tile-orange'],
           ['Client-owned', infrastructure.filter((r) => r.owner === 'Client').length, 'idCard', 'tile-blue'],
           ['DevOps-owned', infrastructure.filter((r) => r.owner === 'DevOps').length, 'cpu', 'tile-green'],
@@ -790,7 +790,7 @@ export function Integrations() {
           <Card key={it.id}>
             <div className="hstack spread">
               <div className="hstack" style={{ gap: 10 }}>
-                <span className="stat__tile tile-purple" style={{ width: 36, height: 36 }}><Icon name="layers" size={16} /></span>
+                <span className="stat__tile tile-teal" style={{ width: 36, height: 36 }}><Icon name="layers" size={16} /></span>
                 <div><div style={{ fontWeight: 600 }}>{it.name}</div><div className="muted" style={{ fontSize: 11 }}>{it.kind}</div></div>
               </div>
               <StatusBadge value={it.status} />
@@ -820,7 +820,7 @@ export function Backups() {
       <StatGrid stats={[
         { key: 'Last successful', value: '4 h ago', icon: 'checkCircle', tile: 'tile-green' },
         { key: 'Schedule', value: 'Every 6 h', icon: 'clock', tile: 'tile-blue' },
-        { key: 'Retention', value: '30 days', icon: 'layers', tile: 'tile-purple' },
+        { key: 'Retention', value: '30 days', icon: 'layers', tile: 'tile-teal' },
         { key: 'Failed (7d)', value: String(backups.filter((b) => b.status === 'Failed').length), icon: 'xCircle', tile: 'tile-red' },
       ]} />
       <div className="mt-16">

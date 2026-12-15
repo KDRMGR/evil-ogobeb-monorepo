@@ -699,7 +699,7 @@ export function Salary() {
         </div>
         <SalaryUserNote filter={userFilter} />
         <StatGrid stats={[
-          { key: 'Payslips', value: String(list.length), icon: 'users', tile: 'tile-purple' },
+          { key: 'Payslips', value: String(list.length), icon: 'users', tile: 'tile-teal' },
           { key: 'Gross', value: usd(list.reduce((s, r) => s + r.base + r.bonus, 0)), icon: 'dollar', tile: 'tile-green' },
           { key: 'Net payable', value: usd(list.reduce((s, r) => s + r.net, 0)), icon: 'wallet', tile: 'tile-blue' },
           { key: 'On hold', value: String(list.filter((r) => r.status === 'On Hold').length), icon: 'lock', tile: 'tile-red' },
@@ -799,7 +799,7 @@ function ReportsBody({ reports }) {
       </div>
       <div className="grid dash mt-16">
         <Card title="Revenue by month" sub="Successful coin purchases (₹), last 12 months">
-          <BarChart series={reports.revenueByMonth} categories={reports.months} color="#7c3aed" height={280} label="₹" />
+          <BarChart series={reports.revenueByMonth} categories={reports.months} color="#047857" height={280} label="₹" />
         </Card>
         <Card title="Recharge channel split" sub="Share of ₹ by payment method">
           {hasChannels ? (
